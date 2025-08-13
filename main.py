@@ -34,19 +34,14 @@ class Tree:
                 self._insert_rec(node.right, value)
 
 
-
-
-def max_depth(tree, node):
-    left, right = node.left, node.right
-
-    if tree = None:
+def max_depth(node):
+    if node is None:
         return 0
-    
     else:
-        depth = 1 + max(max_depth(left), max_depth(right))
-        return depth
-    
-    
+        left_depth = max_depth(node.left)
+        right_depth = max_depth(node.right)
+        return 1 + max(left_depth, right_depth)
+
 
 if __name__ == "__main__":
     # Create a binary tree and insert nodes
@@ -56,5 +51,5 @@ if __name__ == "__main__":
         tree.insert(value)
 
     # Calculate the maximum depth of the tree
-    depth = max_depth(tree, tree.root)
+    depth = max_depth(tree.root)
     print(f"The maximum depth of the binary tree is: {depth}")
